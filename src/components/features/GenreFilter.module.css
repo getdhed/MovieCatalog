@@ -1,0 +1,25 @@
+.wrapper {
+  padding: 16px;
+  border-radius: 0;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+}
+
+.title {
+  margin: 0;
+  color: #0f172a;
+  font-size: 20px;
+}
+
+.actions {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.note {
+  margin: 12px 0 0;
+  color: #64748b;
+  font-size: 14px;
+}

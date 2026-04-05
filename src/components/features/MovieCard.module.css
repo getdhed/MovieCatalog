@@ -1,0 +1,42 @@
+.movieCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  height: 100%;
+}
+
+.poster {
+  display: grid;
+  place-items: center;
+  height: 120px;
+  border-radius: 0;
+  border: 1px solid #cbd5e1;
+  background: #e5e7eb;
+  font-size: 52px;
+}
+
+.meta {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.title {
+  margin: 0;
+  font-size: 19px;
+  color: #0f172a;
+}
+
+.description {
+  margin: 0;
+  color: #475569;
+  font-size: 14px;
+  flex-grow: 1;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
