@@ -11,17 +11,17 @@ function MovieCard({ movie, onOpenDetails, onAddToWatchlist }) {
         {movie.poster}
       </div>
       <p className={styles.meta}>
-        {movie.year} • {movie.genreLabel} • {formatDuration(movie.durationMinutes)}
+        {movie.year} / {movie.genreLabel} / {formatDuration(movie.durationMinutes)}
       </p>
       <h3 className={styles.title}>{movie.title}</h3>
       <p className={styles.description}>{movie.description}</p>
       <RatingStars rating={movie.rating} />
       <div className={styles.actions}>
         <Button size="sm" variant="secondary" onClick={() => onOpenDetails(movie)}>
-          Подробнее
+          Details
         </Button>
         <Button size="sm" onClick={() => onAddToWatchlist(movie)}>
-          В список
+          Watchlist
         </Button>
       </div>
     </Card>

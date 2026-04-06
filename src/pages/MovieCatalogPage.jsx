@@ -1,6 +1,7 @@
 import GenreFilter from '../components/features/GenreFilter'
 import MovieGrid from '../components/features/MovieGrid'
 import SearchBox from '../components/features/SearchBox'
+import TrailerSlider from '../components/features/TrailerSlider'
 import Header from '../components/layout/Header'
 import styles from './MovieCatalogPage.module.css'
 
@@ -13,6 +14,7 @@ function MovieCatalogPage({
   activeGenreId,
   searchQuery,
   minRating,
+  trailerMovies,
   onGenreSelect,
   onSearchChange,
   onOpenDetails,
@@ -41,12 +43,13 @@ function MovieCatalogPage({
         </section>
 
         <section className={styles.catalog}>
-          <p className={styles.counter}>Найдено фильмов: {moviesCount}</p>
+          <p className={styles.counter}>Movies found: {moviesCount}</p>
           <MovieGrid
             movies={movies}
             onOpenDetails={onOpenDetails}
             onAddToWatchlist={onAddToWatchlist}
           />
+          <TrailerSlider movies={trailerMovies} />
         </section>
       </main>
     </div>

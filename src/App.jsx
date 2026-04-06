@@ -1,26 +1,28 @@
+import { useState } from 'react'
 import MovieCatalogPage from './pages/MovieCatalogPage'
 import { genreFilters, movies } from './data/movies'
 import { calculateRating } from './utils/movieUtils'
 
-const activeGenreId = 'scifi'
-const searchQuery = 'the'
 const minRating = 7.5
-
-const activeGenre =
-  genreFilters.find((genre) => genre.id === activeGenreId) ?? genreFilters[0]
 
 const genreLabels = Object.fromEntries(
   genreFilters.map((genre) => [genre.id, genre.label]),
 )
 
-const normalizedMovies = movies.map((movie) => ({
-  ...movie,
-  rating: calculateRating(movie.ratings),
-  genreLabel: genreLabels[movie.genreId] ?? movie.genreId,
-}))
+function App() {
+  const [activeGenreId, setActiveGenreId] = useState('scifi')
+  const [searchQuery, setSearchQuery] = useState('the')
 
-const filteredMovies = normalizedMovies
-  .filter((movie) => {
+  const activeGenre =
+    genreFilters.find((genre) => genre.id === activeGenreId) ?? genreFilters[0]
+
+  const normalizedMovies = movies.map((movie) => ({
+    ...movie,
+    rating: calculateRating(movie.ratings),
+    genreLabel: genreLabels[movie.genreId] ?? movie.genreId,
+  }))
+
+  const filteredMovies = normalizedMovies.filter((movie) => {
     const matchesGenre =
       activeGenre.id === 'all' ? true : movie.genreId === activeGenre.id
     const matchesSearch = movie.title
@@ -30,10 +32,13 @@ const filteredMovies = normalizedMovies
     return matchesGenre && matchesSearch && movie.rating >= minRating
   })
 
-function App() {
+  const trailerMovies = normalizedMovies.filter((movie) => movie.trailerUrl)
+
   const handleGenreSelect = (genreId) => {
-    console.group('[debug] Выбор жанра')
-    console.log(`[stub] Выбран жанр: ${genreId}`)
+    setActiveGenreId(genreId)
+
+    console.group('[debug] Genre selection')
+    console.log(`[stub] Selected genre: ${genreId}`)
     console.table(
       genreFilters.map((genre) => ({
         id: genre.id,
@@ -45,8 +50,10 @@ function App() {
   }
 
   const handleSearchChange = (value) => {
-    console.group('[debug] Поиск')
-    console.log(`[stub] Поисковый запрос: ${value}`)
+    setSearchQuery(value)
+
+    console.group('[debug] Search')
+    console.log(`[stub] Search query: ${value}`)
     console.table([
       {
         query: value,
@@ -57,23 +64,24 @@ function App() {
   }
 
   const handleOpenDetails = (movie) => {
-    console.log(`[stub] Открыть детали фильма: ${movie.title}`)
+    console.log(`[stub] Open movie details: ${movie.title}`)
   }
 
   const handleAddToWatchlist = (movie) => {
-    console.log(`[stub] Добавить в "Посмотреть позже": ${movie.title}`)
+    console.log(`[stub] Add to watchlist: ${movie.title}`)
   }
 
   return (
     <MovieCatalogPage
       title="MovieCatalog"
-      subtitle="Каталог фильмов на React-компонентах"
+      subtitle="Movie catalog built with React components"
       categories={genreFilters.filter((genre) => genre.id !== 'all').map((genre) => genre.label)}
       movies={filteredMovies}
       genreFilters={genreFilters}
       activeGenreId={activeGenre.id}
       searchQuery={searchQuery}
       minRating={minRating}
+      trailerMovies={trailerMovies}
       onGenreSelect={handleGenreSelect}
       onSearchChange={handleSearchChange}
       onOpenDetails={handleOpenDetails}

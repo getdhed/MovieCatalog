@@ -4,14 +4,14 @@ function SearchBox({ query, onSearchChange }) {
   return (
     <section className={styles.wrapper}>
       <label className={styles.label} htmlFor="movie-search">
-        Поиск по названию
+        Search by title
       </label>
       <input
         id="movie-search"
         type="text"
         className={styles.input}
-        defaultValue={query}
-        placeholder="Введите название фильма"
+        value={query}
+        placeholder="Enter a movie title"
         onChange={(event) => onSearchChange(event.target.value)}
       />
     </section>

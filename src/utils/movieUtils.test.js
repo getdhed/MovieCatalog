@@ -3,31 +3,31 @@ import { describe, expect, test } from '@jest/globals'
 
 describe('movieUtils', () => {
   describe('formatDuration', () => {
-    test('форматирует минуты в часы и минуты', () => {
-      expect(formatDuration(95)).toBe('1 ч 35 мин')
+    test('formats minutes into hours and minutes', () => {
+      expect(formatDuration(95)).toBe('1 h 35 min')
     })
 
-    test('форматирует целые часы без минут', () => {
-      expect(formatDuration(120)).toBe('2 ч')
+    test('formats full hours without minutes', () => {
+      expect(formatDuration(120)).toBe('2 h')
     })
 
-    test('форматирует короткую длительность без часов', () => {
-      expect(formatDuration(45)).toBe('45 мин')
+    test('formats short duration without hours', () => {
+      expect(formatDuration(45)).toBe('45 min')
     })
 
-    test('возвращает 0 мин для некорректного значения', () => {
-      expect(formatDuration(-10)).toBe('0 мин')
-      expect(formatDuration('abc')).toBe('0 мин')
+    test('returns 0 min for invalid input', () => {
+      expect(formatDuration(-10)).toBe('0 min')
+      expect(formatDuration('abc')).toBe('0 min')
     })
   })
 
   describe('calculateRating', () => {
-    test('считает средний рейтинг и округляет до 1 знака', () => {
+    test('calculates average rating and rounds to one decimal place', () => {
       expect(calculateRating([8.2, 7.8, 8.0])).toBe(8)
       expect(calculateRating([8.4, 8.6])).toBe(8.5)
     })
 
-    test('возвращает 0 для пустого или некорректного списка', () => {
+    test('returns 0 for empty or invalid list', () => {
       expect(calculateRating([])).toBe(0)
       expect(calculateRating(null)).toBe(0)
     })

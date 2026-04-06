@@ -4,7 +4,7 @@ import styles from './GenreFilter.module.css'
 function GenreFilter({ filters, activeGenreId, minRating, onGenreSelect }) {
   return (
     <section className={styles.wrapper}>
-      <h2 className={styles.title}>Фильтр по жанру</h2>
+      <h2 className={styles.title}>Filter by genre</h2>
       <div className={styles.actions}>
         {filters.map((genre) => (
           <Button
@@ -17,7 +17,7 @@ function GenreFilter({ filters, activeGenreId, minRating, onGenreSelect }) {
           </Button>
         ))}
       </div>
-      <p className={styles.note}>Минимальный рейтинг: {minRating} и выше.</p>
+      <p className={styles.note}>Minimum rating: {minRating} and above.</p>
     </section>
   )
 }

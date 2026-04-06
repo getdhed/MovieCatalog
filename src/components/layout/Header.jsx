@@ -10,7 +10,7 @@ function Header({ title, subtitle, categories, onCatalogClick }) {
           <p className={styles.subtitle}>{subtitle}</p>
         </div>
         <Button variant="ghost" onClick={onCatalogClick}>
-          Открыть каталог
+          Open catalog
         </Button>
       </div>
 

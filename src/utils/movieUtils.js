@@ -1,6 +1,6 @@
 export function formatDuration(totalMinutes) {
   if (!Number.isFinite(totalMinutes) || totalMinutes < 0) {
-    return '0 мин'
+    return '0 min'
   }
 
   const roundedMinutes = Math.floor(totalMinutes)
@@ -8,14 +8,14 @@ export function formatDuration(totalMinutes) {
   const minutes = roundedMinutes % 60
 
   if (hours === 0) {
-    return `${minutes} мин`
+    return `${minutes} min`
   }
 
   if (minutes === 0) {
-    return `${hours} ч`
+    return `${hours} h`
   }
 
-  return `${hours} ч ${minutes} мин`
+  return `${hours} h ${minutes} min`
 }
 
 export function calculateRating(scoreList) {
